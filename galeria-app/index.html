@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141713"><title>RPG Assets | Galeria da campanha</title>
-<link rel="stylesheet" href="style.css?v=1.2"><script src="app.js?v=1.2" defer></script>
+<link rel="stylesheet" href="style.css?v=1.3"><script src="app.js?v=1.3" defer></script>
+<script src="storage.js?v=1.3" defer></script>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
   <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✧</span><span><strong>RPG ASSETS</strong><small>Acervo da campanha</small></span></a>
-  <div class="side-label">BIBLIOTECA</div><nav id="tree" aria-label="Pastas da galeria"></nav><div class="side-label personal-label">MEU ACERVO</div><nav id="personal" aria-label="Favoritos e histórico"></nav><div id="storageWarning" class="storage-warning" hidden>O navegador não permitiu salvar os dados locais. As alterações durarão apenas nesta sessão.</div>
-  <div class="sidebar-foot"><span class="dot"></span> GitHub Pages <a href="https://github.com/allizinm/rpg-assets" target="_blank" rel="noopener">Repositório ↗</a><small>Galeria v1.2 · Acervo público</small></div>
+  <div class="side-label">BIBLIOTECA</div><nav id="tree" aria-label="Pastas da galeria"></nav><div class="side-label personal-label">MEU ACERVO</div><nav id="personal" aria-label="Favoritos e histórico"></nav><div class="side-label personal-label">GERENCIAMENTO</div><button id="storageOpen" class="secondary storage-open" disabled>▤ Armazenamento e otimização</button><div id="storageWarning" class="storage-warning" hidden>O navegador não permitiu salvar os dados locais. As alterações durarão apenas nesta sessão.</div>
+  <div class="sidebar-foot"><span class="dot"></span> GitHub Pages <a href="https://github.com/allizinm/rpg-assets" target="_blank" rel="noopener">Repositório ↗</a><small>Galeria v1.3 · Acervo público</small></div>
 </aside>
 <main>
 <header class="topbar"><button id="toggleNav" class="secondary mobile" aria-expanded="false" aria-controls="sidebar">☰ Pastas</button><div id="breadcrumb" class="breadcrumb"></div><a class="repo" href="https://github.com/allizinm/rpg-assets/actions" target="_blank" rel="noopener">Publicações ↗</a></header>
@@ -21,7 +22,7 @@
 <div id="notice" class="notice" hidden></div><section id="gallery" class="gallery" aria-label="Imagens"></section><div id="pagination" class="pagination"></div>
 <footer>Links permanentes enquanto o caminho do arquivo for mantido. <span id="updated"></span></footer>
 </main></div>
-<dialog id="preview" aria-labelledby="previewTitle"><div class="dialog-top"><div><h2 id="previewTitle"></h2><p id="previewPath"></p></div><button class="secondary" id="close" aria-label="Fechar visualização">✕</button></div><div class="preview-image"><img id="fullImage" alt=""></div><div id="previewMeta" class="meta"></div><div class="url-field"><input id="directUrl" readonly aria-label="URL direta da imagem"><button class="primary" id="copyPreview">Copiar URL</button></div><div class="dialog-actions"><button id="favoritePreview" class="secondary" aria-pressed="false">☆ Favoritar</button><a id="openImage" class="secondary" target="_blank" rel="noopener">Abrir original ↗</a><a id="downloadImage" class="secondary" download>Baixar imagem ↓</a></div></dialog>
+<dialog id="preview" aria-labelledby="previewTitle"><div class="dialog-top"><div><h2 id="previewTitle"></h2><p id="previewPath"></p></div><button class="secondary" id="close" aria-label="Fechar visualização">✕</button></div><div class="preview-image"><img id="fullImage" alt=""></div><div id="previewMeta" class="meta"></div><div class="url-field"><input id="directUrl" readonly aria-label="URL direta da imagem"><button class="primary" id="copyPreview">Copiar URL</button></div><div class="dialog-actions"><button id="optimizePreview" class="secondary">Otimizar WebP</button><button id="favoritePreview" class="secondary" aria-pressed="false">☆ Favoritar</button><a id="openImage" class="secondary" target="_blank" rel="noopener">Abrir original ↗</a><a id="downloadImage" class="secondary" download>Baixar imagem ↓</a></div></dialog>
 <dialog id="toolsDialog" aria-labelledby="toolsTitle">
 <div class="dialog-top"><div><h2 id="toolsTitle">Ferramentas do acervo</h2><p id="toolsScope"></p></div><button id="toolsClose" class="secondary" aria-label="Fechar ferramentas">✕</button></div>
 <p id="toolsHint" class="tools-hint"></p>
@@ -29,6 +30,22 @@
 <progress id="toolsProgress" max="1" value="0"></progress><p id="toolsStatus" role="status" aria-live="polite"></p>
 <div id="toolsSummary" class="tools-summary"></div><div id="toolsIssues" class="tools-issues"></div>
 <div class="dialog-actions"><button id="toolsStart" class="primary">Iniciar</button><button id="toolsCancel" class="secondary" hidden>Cancelar</button><button id="toolsReport" class="secondary" hidden>Baixar relatório JSON</button><button id="toolsSaveZip" class="primary" hidden>Salvar ZIP</button></div>
+</dialog>
+<dialog id="storageDialog" aria-labelledby="storageTitle">
+<div class="dialog-top"><div><h2 id="storageTitle">Armazenamento do acervo</h2><p>Site publicado · todas as imagens</p></div><button class="secondary" id="storageClose" aria-label="Fechar armazenamento">✕</button></div>
+<div class="storage-metrics" id="storageMetrics"></div><progress id="storageProgress" max="1000000000" value="0"></progress><p class="tools-hint" id="storageNote"></p>
+<div class="storage-tabs" aria-label="Relatórios"><button id="tabHeavy" class="secondary" aria-pressed="true">Arquivos pesados</button><button id="tabDuplicate" class="secondary" aria-pressed="false">Duplicatas exatas</button><button id="tabFolders" class="secondary" aria-pressed="false">Pastas</button></div>
+<div id="heavyControls" class="tool-mode"><label for="heavyThreshold">Tamanho mínimo</label><select id="heavyThreshold"><option value="1048576">1 MiB</option><option value="5242880" selected>5 MiB</option><option value="10485760">10 MiB</option><option value="26214400">25 MiB</option></select></div>
+<p id="storageResult" role="status" class="tools-hint"></p><div id="storageRows" class="storage-rows"></div>
+<div class="dialog-actions"><button id="storageReport" class="secondary">Baixar relatório JSON</button><button id="storageMore" class="secondary" hidden>Mostrar mais</button></div>
+</dialog>
+<dialog id="optimizerDialog" aria-labelledby="optimizerTitle">
+<div class="dialog-top"><div><h2 id="optimizerTitle">Otimizar para WebP</h2><p id="optimizerPath"></p></div><button id="optimizerClose" class="secondary" aria-label="Fechar otimização">✕</button></div>
+<p class="tools-hint">Gera uma cópia local. Nada é substituído no GitHub. A conversão pode reduzir a qualidade e remover metadados.</p>
+<div class="tool-mode"><label for="optimizerQuality">Qualidade <strong id="qualityValue">85</strong>%</label><input id="optimizerQuality" type="range" min="40" max="100" value="85"><label for="optimizerSize">Maior lado</label><select id="optimizerSize"><option value="0">Manter resolução</option><option value="4096">4096 px</option><option value="2048">2048 px</option><option value="1024">1024 px</option><option value="512">512 px</option><option value="256">256 px</option></select></div>
+<div class="optimizer-compare"><div><h3>Original</h3><div class="preview-image"><img id="optimizerBefore" alt="Imagem original"></div><p id="optimizerBeforeMeta" class="meta"></p></div><div><h3>Cópia WebP</h3><div class="preview-image"><img id="optimizerAfter" alt="Imagem convertida" hidden><span id="optimizerEmpty" class="tools-hint">Gere uma prévia para comparar.</span></div><p id="optimizerAfterMeta" class="meta"></p></div></div>
+<p id="optimizerStatus" role="status" aria-live="polite" class="tools-hint"></p>
+<div class="dialog-actions"><button id="optimizerGenerate" class="primary">Gerar prévia</button><button id="optimizerDownload" class="secondary" disabled>Baixar cópia WebP</button><a id="optimizerOriginalLink" class="secondary" target="_blank" rel="noopener">Abrir original ↗</a><a id="optimizerOutputLink" class="secondary" target="_blank" rel="noopener" hidden>Ampliar cópia ↗</a></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 </body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141713"><title>RPG Assets | Galeria da campanha</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✧</span><span><strong>RPG ASSETS</strong><small>Acervo da campanha</small></span></a>
+  <div class="side-label">BIBLIOTECA</div><nav id="tree" aria-label="Pastas da galeria"></nav>
+  <div class="sidebar-foot"><span class="dot"></span> GitHub Pages <a href="https://github.com/allizinm/rpg-assets" target="_blank" rel="noopener">Repositório ↗</a><small>Galeria v1.0 · Acervo público</small></div>
+</aside>
+<main>
+<header class="topbar"><button id="toggleNav" class="secondary mobile" aria-expanded="false" aria-controls="sidebar">☰ Pastas</button><div id="breadcrumb" class="breadcrumb"></div><a class="repo" href="https://github.com/allizinm/rpg-assets/actions" target="_blank" rel="noopener">Publicações ↗</a></header>
+<section class="intro"><div><div class="eyebrow">ARQUIVO DO MESTRE / RECURSOS VISUAIS</div><h1 id="heading">Biblioteca da campanha</h1><p id="description">Encontre mapas, tokens e marcadores. Copie o link direto para usar no Roll20.</p></div><div class="statline"><div><strong id="total">—</strong><span>IMAGENS</span></div><div><strong id="size">—</strong><span>ARQUIVOS ORIGINAIS</span></div></div></section>
+<section class="controls" aria-label="Filtros"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar por nome ou pasta..." aria-label="Buscar imagens"></label><select id="format" aria-label="Formato"><option value="">Todos os formatos</option></select><select id="sort" aria-label="Ordenar"><option value="name">Nome A–Z</option><option value="desc">Nome Z–A</option><option value="large">Maior arquivo</option><option value="small">Menor arquivo</option></select><button class="secondary" id="reset">Limpar filtros</button></section>
+<div id="folders" class="folder-grid" aria-label="Subpastas"></div>
+<div class="results-bar"><span id="results" aria-live="polite">Carregando catálogo…</span><div class="view-switch" aria-label="Modo de visualização"><button id="gridBtn" aria-pressed="true" title="Grade">▦ Grade</button><button id="listBtn" aria-pressed="false" title="Lista">☷ Lista</button></div></div>
+<div id="notice" class="notice" hidden></div><section id="gallery" class="gallery" aria-label="Imagens"></section><div id="pagination" class="pagination"></div>
+<footer>Links permanentes enquanto o caminho do arquivo for mantido. <span id="updated"></span></footer>
+</main></div>
+<dialog id="preview" aria-labelledby="previewTitle"><div class="dialog-top"><div><h2 id="previewTitle"></h2><p id="previewPath"></p></div><button class="secondary" id="close" aria-label="Fechar visualização">✕</button></div><div class="preview-image"><img id="fullImage" alt=""></div><div id="previewMeta" class="meta"></div><div class="url-field"><input id="directUrl" readonly aria-label="URL direta da imagem"><button class="primary" id="copyPreview">Copiar URL</button></div><div class="dialog-actions"><a id="openImage" class="secondary" target="_blank" rel="noopener">Abrir original ↗</a><a id="downloadImage" class="secondary" download>Baixar imagem ↓</a></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>

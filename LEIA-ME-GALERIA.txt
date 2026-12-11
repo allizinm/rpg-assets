@@ -1,0 +1,42 @@
+RPG ASSETS — GALERIA v1.0
+
+INSTALAÇÃO (GitHub Desktop)
+1. Repository > Show in Explorer. Abra a raiz clonada de rpg-assets.
+2. Extraia o ZIP diretamente nessa raiz. Confira que .github e galeria-app
+   estejam ao lado do README.md e das suas pastas de imagens. Não coloque
+   os arquivos dentro da pasta de imagens ou de outra pasta intermediária.
+3. No GitHub (site), Settings > Pages > Build and deployment > Source,
+   selecione GitHub Actions. Não escolha outro modelo de workflow.
+4. No Desktop, confira Changes, escreva "Adicionando galeria RPG v1.0",
+   clique Commit to main e Push origin.
+5. Acompanhe https://github.com/allizinm/rpg-assets/actions. Quando o fluxo
+   "Publicar galeria RPG" terminar com sucesso, abra:
+   https://allizinm.github.io/rpg-assets/
+   Se o fluxo não rodar, na aba Actions selecione-o e use Run workflow.
+
+ROTINA: adicione imagens na pasta local, faça Commit e Push. O catálogo
+é reconstruído a cada push em main. Não precisa gerar links manualmente.
+
+O gerador mantém os caminhos originais de todas as imagens não ocultas,
+com as extensões PNG, JPG, JPEG, WEBP, GIF, SVG, AVIF, BMP, ICO e APNG.
+A pasta intermediária rpg_assets_nomesqueofuturoesqueceu só é omitida
+na navegação visual: continua nas URLs. Não mova/renomeie arquivos que
+já estejam no Roll20. Os originais não são recomprimidos nem alterados.
+Miniaturas WebP são geradas separadamente; em formatos não suportados
+pelo gerador, a galeria usa o arquivo original como miniatura.
+
+Somente imagens e arquivos da galeria são publicados pelo novo workflow.
+Outros tipos de arquivo (ex.: PDFs, áudio, HTML antigo) não são copiados.
+Não guarde material privado no repositório público, mesmo fora do catálogo.
+O peso exibido é dos arquivos originais, não do site inteiro nem da quota.
+O GitHub Pages limita o site publicado a 1 GB; miniaturas também ocupam espaço.
+
+Se quiser reverter: em Settings > Pages > Source, selecione Deploy from a
+branch, main / (root), e salve. O catálogo automático deixará de funcionar,
+mas a publicação antiga voltará. Se necessário, reverta o commit pelo Desktop.
+
+Teste local opcional (Python 3 + Pillow, dentro do repositório):
+  python -m pip install Pillow
+  python galeria-app/build.py
+  python -m http.server 8000 --directory _site
+Abra http://localhost:8000. Não envie a pasta _site para o GitHub.

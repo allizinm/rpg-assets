@@ -80,7 +80,7 @@ def main():
     storage = {'originalBytes': original_bytes, 'thumbnailBytes': thumb_bytes,
                'otherBytes': other_bytes, 'catalogBytes': 0,
                'publishedBytes': original_bytes + thumb_bytes + other_bytes}
-    manifest = {'version': '1.3', 'generated': datetime.now(timezone.utc).isoformat(), 'images': records, 'storage': storage}
+    manifest = {'version': '1.4', 'generated': datetime.now(timezone.utc).isoformat(), 'images': records, 'storage': storage}
     # Include the catalogue itself in the total (iterate until digit counts stabilize).
     while True:
         payload = json.dumps(manifest, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
